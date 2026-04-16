@@ -1,0 +1,14 @@
+# PWA & JSON fixes
+AddType application/manifest+json .json
+AddType application/javascript .js
+
+# Disable MIME sniffing issues
+Header set X-Content-Type-Options "nosniff"
+
+# Cache static assets (optional but good)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType application/manifest+json "access plus 1 week"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>

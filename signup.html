@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup | Placement Prep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body class="bg-gradient-to-br from-black to-gray-900 text-white min-h-screen flex items-center justify-center px-4">
+
+<!-- CARD -->
+<div class="bg-gray-800/90 backdrop-blur p-8 rounded-2xl w-full max-w-sm shadow-xl">
+
+  <h1 class="text-3xl font-bold text-center text-pink-400 mb-2">
+    📝 Create Account
+  </h1>
+  <p class="text-center text-gray-400 mb-6 text-sm">
+    Join Placement Prep and start your journey 🚀
+  </p>
+
+  <!-- FORM -->
+  <form id="signupForm" class="space-y-4">
+
+    <!-- NAME -->
+    <div>
+      <label class="text-sm text-gray-400">Full Name</label>
+      <input
+        name="name"
+        required
+        placeholder="Your name"
+        class="w-full mt-1 p-3 bg-gray-900 rounded-lg border border-gray-700 focus:outline-none focus:border-pink-500"
+      />
+    </div>
+
+    <!-- EMAIL -->
+    <div>
+      <label class="text-sm text-gray-400">Email</label>
+      <input
+        name="email"
+        type="email"
+        required
+        placeholder="you@email.com"
+        class="w-full mt-1 p-3 bg-gray-900 rounded-lg border border-gray-700 focus:outline-none focus:border-pink-500"
+      />
+    </div>
+
+    <!-- PASSWORD -->
+    <div>
+      <label class="text-sm text-gray-400">Password</label>
+
+      <div class="relative mt-1">
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          placeholder="Create a password"
+          class="w-full p-3 pr-12 bg-gray-900 rounded-lg border border-gray-700 focus:outline-none focus:border-pink-500"
+        />
+
+        <!-- EYE ICON -->
+        <button
+          type="button"
+          id="togglePassword"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-pink-400"
+        >
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button
+      type="submit"
+      class="w-full mt-2 bg-pink-600 hover:bg-pink-700 transition py-3 rounded-lg font-bold tracking-wide"
+    >
+      Create Account
+    </button>
+
+  </form>
+
+  <!-- FOOTER -->
+  <p class="text-center text-sm text-gray-400 mt-5">
+    Already have an account?
+    <a href="index.html" class="text-teal-400 hover:underline">Login</a>
+  </p>
+
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+/* 👁️ TOGGLE PASSWORD */
+const toggleBtn = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+
+toggleBtn.addEventListener("click", () => {
+  const isPassword = passwordInput.type === "password";
+  passwordInput.type = isPassword ? "text" : "password";
+  toggleBtn.innerHTML = isPassword
+    ? '<i class="fa-solid fa-eye-slash"></i>'
+    : '<i class="fa-solid fa-eye"></i>';
+});
+
+/* 🚀 SIGNUP SUBMIT */
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+
+  Swal.fire({
+    title: "Creating account...",
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading()
+  });
+
+  fetch("signup.php", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      Swal.fire({
+        icon: "success",
+        title: "Account Created 🎉",
+        text: "Redirecting to login...",
+        timer: 2000,
+        showConfirmButton: false
+      }).then(() => {
+        window.location.href = "index.html";
+      });
+    } else {
+      Swal.fire("Error ❌", data.message, "error");
+    }
+  })
+  .catch(() => {
+    Swal.fire(
+      "Server Error ⚠️",
+      "Something went wrong. Try again later.",
+      "error"
+    );
+  });
+});
+</script>
+
+</body>
+</html>

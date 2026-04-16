@@ -1,0 +1,169 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+  header("Location: login.html");
+  exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRT Practice | Placement Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .neon-box { box-shadow: 0 0 10px #00f, 0 0 20px #0ff; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-black text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <button id="menuBtn" class="md:hidden fixed top-4 left-4 z-50 bg-gray-700 p-2 rounded">☰</button>
+
+  <aside id="sidebar" class="w-64 bg-gray-800 p-6 space-y-6 h-screen fixed md:static top-0 left-0 -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 shadow-lg">
+    <h2 class="text-2xl font-bold text-teal-400 mb-4">📋 Dashboard</h2>
+    <nav class="flex flex-col space-y-4">
+      <a href="dashboard.php" class="text-teal-300 font-semibold">🏠 Home</a>
+      <a href="crt.html" class="hover:text-teal-300">🧠 CRT Practice</a>
+      <a href="technical.html" class="hover:text-teal-300">💻 Technical Zone</a>
+      <a href="interview.html" class="hover:text-teal-300">🎤 Interview Prep</a>
+      <a href="chatgpt.html" class="hover:text-teal-300">🤖 AI Assistant</a>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-gray-700">
+      <a href="logout.php" class="text-red-400 hover:underline text-sm">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-4 py-6 md:ml-64">
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-bold text-cyan-300">🧠 CRT Practice</h1>
+      <p class="text-sm text-gray-400">Logical MCQs and Resources for Top MNCs</p>
+    </header>
+
+    <!-- Topic Selection -->
+    <section class="text-center mb-8">
+      <label for="topicSelect" class="text-lg font-semibold text-white">🔍 Select Topic</label>
+      <select id="topicSelect" class="bg-gray-800 text-white px-4 py-2 rounded" onchange="resetQuiz()">
+        <option value="">-- Choose Topic --</option>
+      </select>
+    </section>
+
+    <!-- Scoreboard -->
+    <section class="text-center mb-6">
+      <p id="scoreBoard" class="text-lg text-yellow-300 font-bold hidden">Score: 0</p>
+    </section>
+
+    <!-- MCQ Section -->
+    <section id="mcq-container" class="bg-gray-800 p-6 rounded-lg neon-box max-w-xl mx-auto mb-10">
+      <div id="question-box" class="text-lg font-semibold mb-4">Please select a topic first ⬆️</div>
+      <form id="mcq-form" class="hidden space-y-4">
+        <div id="options" class="space-y-2"></div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Submit</button>
+      </form>
+      <p id="result" class="mt-4 text-center font-bold hidden"></p>
+    </section>
+  </main>
+
+<script>
+let score = 0;
+let attempted = 0;
+let currentQuestion = null;
+
+// Sidebar toggle (for mobile)
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("-translate-x-full");
+});
+
+// Reset quiz when new topic selected
+function resetQuiz() {
+  score = 0;
+  attempted = 0;
+  document.getElementById("scoreBoard").textContent = "Score: 0";
+  document.getElementById("scoreBoard").classList.remove("hidden");
+  loadQuestion();
+}
+
+async function loadQuestion() {
+  const topicId = document.getElementById("topicSelect").value;
+
+  if (!topicId) {
+    document.getElementById("question-box").textContent = "❗ Please select a topic.";
+    document.getElementById("mcq-form").classList.add("hidden");
+    return;
+  }
+
+  document.getElementById("question-box").textContent = "Loading question...";
+  document.getElementById("mcq-form").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  try {
+    const res = await fetch("fetch_question.php?topic_id=" + topicId);
+    const data = await res.json();
+
+    if (!data || data.length === 0) {
+      document.getElementById("question-box").textContent = "❌ No questions for this topic.";
+      return;
+    }
+
+    const q = data[Math.floor(Math.random() * data.length)];
+    currentQuestion = q;
+
+    document.getElementById("question-box").textContent = "Q: " + q.question;
+
+    document.getElementById("options").innerHTML = `
+      <label><input type="radio" name="answer" value="A" class="mr-2" required /> ${q.option_a}</label><br>
+      <label><input type="radio" name="answer" value="B" class="mr-2" /> ${q.option_b}</label><br>
+      <label><input type="radio" name="answer" value="C" class="mr-2" /> ${q.option_c}</label><br>
+      <label><input type="radio" name="answer" value="D" class="mr-2" /> ${q.option_d}</label>
+    `;
+
+    const form = document.getElementById("mcq-form");
+    form.onsubmit = function(e) {
+      e.preventDefault();
+      const selected = document.querySelector("input[name='answer']:checked")?.value;
+      const result = document.getElementById("result");
+      attempted++;
+
+      if (selected === q.correct_option) {
+        score++;
+        result.textContent = "✅ Correct!";
+        result.className = "text-green-400 block";
+      } else {
+        result.textContent = "❌ Incorrect!";
+        result.className = "text-red-400 block";
+      }
+
+      document.getElementById("scoreBoard").textContent = `Score: ${score} / ${attempted}`;
+      result.classList.remove("hidden");
+
+      setTimeout(() => { loadQuestion(); }, 1500);
+    };
+
+    form.classList.remove("hidden");
+  } catch (err) {
+    console.error("Error fetching question:", err);
+    document.getElementById("question-box").textContent = "⚠️ Error loading question.";
+  }
+}
+
+// Load topics dynamically
+fetch('get_topics.php')
+  .then(res => res.json())
+  .then(topics => {
+    const select = document.getElementById('topicSelect');
+    topics.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.name;
+      select.appendChild(opt);
+    });
+  })
+  .catch(err => console.error('Error loading topics:', err));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interview Prep | Placement Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .question-box {
+      transition: all 0.3s;
+    }
+    .question-box:hover {
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-white p-6 min-h-screen">
+
+  <header class="text-center mb-10">
+    <h1 class="text-4xl font-bold text-pink-400">🎤 Interview Preparation</h1>
+    <p class="text-gray-400 text-lg">HR questions, technical tips & mock practice</p>
+  </header>
+
+  <section class="max-w-4xl mx-auto space-y-8">
+
+    <!-- HR QUESTIONS -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg question-box">
+      <h2 class="text-xl font-semibold text-blue-300 mb-4">🗣️ HR Questions</h2>
+      <details class="mb-3">
+        <summary class="cursor-pointer font-medium text-white hover:text-blue-400">Tell me about yourself.</summary>
+        <p class="mt-2 text-gray-300">Focus on education, achievements, interests, and goals. Keep it under 90 seconds.</p>
+      </details>
+      <details class="mb-3">
+        <summary class="cursor-pointer font-medium text-white hover:text-blue-400">Why should we hire you?</summary>
+        <p class="mt-2 text-gray-300">Match your strengths with the job role. Show enthusiasm and willingness to learn.</p>
+      </details>
+      <details>
+        <summary class="cursor-pointer font-medium text-white hover:text-blue-400">Where do you see yourself in 5 years?</summary>
+        <p class="mt-2 text-gray-300">Talk about growth, leadership, and how you’ll evolve with the company.</p>
+      </details>
+    </div>
+
+    <!-- TECH TIPS -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg question-box">
+      <h2 class="text-xl font-semibold text-yellow-300 mb-4">💡 Technical Interview Tips</h2>
+      <ul class="list-disc pl-5 text-gray-300 space-y-2">
+        <li>Revise DSA basics: arrays, strings, sorting, recursion</li>
+        <li>Be ready for SQL queries and joins</li>
+        <li>Know your resume projects — demo + tech used</li>
+        <li>Practice LeetCode/Easy-Medium questions</li>
+      </ul>
+    </div>
+
+    <!-- MOCK INTERVIEW -->
+    <div class="bg-gray-800 p-6 rounded-lg shadow-lg question-box">
+      <h2 class="text-xl font-semibold text-green-300 mb-4">🎭 Mock Interview Setup</h2>
+      <p class="text-gray-300 mb-4">Simulate an interview with a friend or mentor. Use the following format:</p>
+      <ul class="list-decimal pl-5 text-gray-300 space-y-1">
+        <li>5 min intro (personal + resume)</li>
+        <li>2 technical questions</li>
+        <li>1 situational/HR question</li>
+        <li>Feedback and review</li>
+      </ul>
+      <a href="#" class="inline-block mt-4 px-4 py-2 bg-green-600 hover:bg-green-700 rounded">Start Mock Interview</a>
+    </div>
+
+  </section>
+
+  <footer class="mt-12 text-center text-gray-500 text-sm">
+    Speak with confidence. Show your value. Own the room. 💼
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Placement Prep | Auth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .active-tab {
+      @apply bg-pink-600 text-white;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-black to-gray-900 min-h-screen flex flex-col items-center justify-center text-white p-4">
+
+  <!-- Tab Buttons -->
+  <div class="flex space-x-4 mb-6">
+    <button id="show-login" class="px-4 py-2 bg-gray-700 hover:bg-teal-600 rounded">🔐 Login</button>
+    <button id="show-signup" class="px-4 py-2 bg-gray-700 hover:bg-pink-600 rounded">📝 Signup</button>
+  </div>
+
+  <!-- Login Form -->
+  <div id="login-form" class="bg-gray-800 p-8 rounded-xl shadow-lg w-full max-w-sm">
+    <h1 class="text-2xl font-bold text-center text-teal-400 mb-6">🔐 Login</h1>
+    <form action="login.php" method="POST" class="space-y-4">
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" required class="w-full mt-1 px-3 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" name="password" required class="w-full mt-1 px-3 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none" />
+      </div>
+      <button type="submit" class="w-full py-2 bg-teal-600 hover:bg-teal-700 rounded mt-4">Login</button>
+    </form>
+    <p class="text-sm text-center mt-4">Don't have an account? <a href="#" id="switch-to-signup" class="text-blue-400 underline">Sign up</a></p>
+  </div>
+
+  <!-- Signup Form (Initially Hidden) -->
+  <div id="signup-form" class="bg-gray-800 p-8 rounded-xl shadow-lg w-full max-w-sm hidden">
+    <h1 class="text-2xl font-bold text-center text-pink-400 mb-6">📝 Sign Up</h1>
+    <form action="signup.php" method="POST" class="space-y-4">
+      <div>
+        <label>Full Name</label>
+        <input type="text" name="name" required class="w-full mt-1 px-3 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none" />
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" required class="w-full mt-1 px-3 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" name="password" required class="w-full mt-1 px-3 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none" />
+      </div>
+      <button type="submit" class="w-full py-2 bg-pink-600 hover:bg-pink-700 rounded mt-4">Create Account</button>
+    </form>
+    <p class="text-sm text-center mt-4">Already have an account? <a href="#" id="switch-to-login" class="text-blue-400 underline">Login</a></p>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+
+    document.getElementById('show-login').addEventListener('click', () => {
+      loginForm.classList.remove('hidden');
+      signupForm.classList.add('hidden');
+    });
+
+    document.getElementById('show-signup').addEventListener('click', () => {
+      signupForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+
+    document.getElementById('switch-to-signup').addEventListener('click', (e) => {
+      e.preventDefault();
+      signupForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+
+    document.getElementById('switch-to-login').addEventListener('click', (e) => {
+      e.preventDefault();
+      loginForm.classList.remove('hidden');
+      signupForm.classList.add('hidden');
+    });
+  </script>
+
+</body>
+</html>

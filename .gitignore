@@ -1,0 +1,4 @@
+config.php
+debug_score.txt
+.DS_Store
+*.log

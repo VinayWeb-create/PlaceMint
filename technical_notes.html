@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Notes | Placement Prep</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  .note-card{
+    transition: all .25s ease;
+  }
+  .note-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,255,255,.25);
+  }
+</style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen px-4 py-8">
+
+<div class="max-w-6xl mx-auto">
+
+  <!-- HEADER -->
+  <div class="bg-gradient-to-r from-cyan-500 to-teal-500 p-6 rounded-xl mb-10">
+    <h1 class="text-4xl font-bold">📘 Technical Notes</h1>
+    <p class="text-black/80 text-lg mt-1">
+      Quick revision PDFs for placement preparation
+    </p>
+  </div>
+
+  <!-- NOTES GRID -->
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <a href="notes/dbms.pdf" download
+       class="note-card bg-gray-800 p-6 rounded-xl border border-gray-700">
+      <h2 class="text-xl font-bold text-green-400">DBMS</h2>
+      <p class="text-gray-400 mt-2">SQL, keys, normalization</p>
+    </a>
+
+    <a href="notes/os.pdf" download
+       class="note-card bg-gray-800 p-6 rounded-xl border border-gray-700">
+      <h2 class="text-xl font-bold text-yellow-400">Operating Systems</h2>
+      <p class="text-gray-400 mt-2">Processes, scheduling, memory</p>
+    </a>
+
+    <a href="notes/cn.pdf" download
+       class="note-card bg-gray-800 p-6 rounded-xl border border-gray-700">
+      <h2 class="text-xl font-bold text-pink-400">Computer Networks</h2>
+      <p class="text-gray-400 mt-2">TCP/IP, OSI, protocols</p>
+    </a>
+
+    <a href="notes/dsa.pdf" download
+       class="note-card bg-gray-800 p-6 rounded-xl border border-gray-700">
+      <h2 class="text-xl font-bold text-indigo-400">DSA</h2>
+      <p class="text-gray-400 mt-2">Arrays, trees, graphs</p>
+    </a>
+
+    <a href="notes/webdev.pdf" download
+       class="note-card bg-gray-800 p-6 rounded-xl border border-gray-700">
+      <h2 class="text-xl font-bold text-orange-400">Web Development</h2>
+      <p class="text-gray-400 mt-2">HTML, CSS, JavaScript</p>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <p class="text-center text-gray-500 text-sm mt-12">
+    Download → revise → practice → repeat 🔁
+  </p>
+<!-- BACK BUTTON -->
+<div class="mb-4">
+  <a href="technical.html"
+     class="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-teal-400 transition">
+    ← Back to Technical Zone
+  </a>
+</div>
+
+</div>
+
+</body>
+</html>

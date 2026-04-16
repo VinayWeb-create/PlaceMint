@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Quiz | Categories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .quiz-btn { 
+      transition: transform .2s ease, box-shadow .2s ease; 
+      min-width: 150px; 
+      text-align: center;
+      padding: 1rem 1.5rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      display: inline-block;
+    }
+    .quiz-btn:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 8px 24px rgba(0,0,0,.35); 
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-black to-gray-900 text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-gray-800 p-6 space-y-6 h-screen fixed md:relative top-0 left-0 -translate-x-full md:translate-x-0 transition-transform duration-300 z-40 shadow-lg">
+    <h2 class="text-2xl font-bold text-teal-400 mb-4">📋 Dashboard</h2>
+    <nav class="flex flex-col space-y-4">
+      <a href="dashboard.php" class="text-teal-300 font-semibold hover:text-teal-400">🏠 Home</a>
+      <a href="crt.html" class="hover:text-teal-300">🧠 CRT Practice</a>
+      <a href="technical.html" class="hover:text-teal-300">💻 Technical Zone</a>
+      <a href="interview.html" class="hover:text-teal-300">🎤 Interview Prep</a>
+      <a href="chatgpt.html" class="hover:text-teal-300">🤖 AI Assistant</a>
+    </nav>
+    <div class="mt-auto pt-6 border-t border-gray-700">
+      <a href="logout.php" class="text-red-400 hover:underline text-sm">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 ml-0 md:ml-64 p-6 flex flex-col items-center justify-start min-h-screen">
+    
+    <!-- Mobile Menu Button -->
+    <button id="menuBtn" class="md:hidden fixed top-4 left-4 z-50 bg-gray-700 p-2 rounded">☰</button>
+
+    <!-- Page Heading -->
+    <h1 class="text-4xl font-bold text-yellow-400 mb-2">💻 Technical Quiz</h1>
+    <p class="text-gray-400 mb-10 text-center">Pick a category or try the combined quiz.</p>
+
+    <!-- Category Buttons -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 justify-center">
+      <a href="technical_quiz.php?category=C" class="quiz-btn bg-cyan-600 hover:bg-cyan-700">C && C++</a>
+      <a href="technical_quiz.php?category=Java" class="quiz-btn bg-orange-600 hover:bg-orange-700">Java</a>
+      <a href="technical_quiz.php?category=Python" class="quiz-btn bg-indigo-600 hover:bg-indigo-700">Python</a>
+      <a href="technical_quiz.php?category=DBMS" class="quiz-btn bg-green-600 hover:bg-green-700">DBMS</a>
+      <a href="technical_quiz.php?category=HTML%2FCSS%2FJS" class="quiz-btn bg-pink-600 hover:bg-pink-700">HTML/CSS/JS</a>
+      <a href="technical_quiz.php?category=Combined" class="quiz-btn bg-purple-600 hover:bg-purple-700 col-span-2 sm:col-span-3">Combined Quiz</a>
+    </div>
+  </div>
+
+  <!-- Sidebar Toggle Script -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const sidebar = document.getElementById("sidebar");
+    menuBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+  </script>
+</body>
+</html>

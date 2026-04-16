@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Mock Interview | Placement Prep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* ===== SIDEBAR ITEMS ===== */
+.sidebar-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:10px;
+  color:#d1d5db;
+  font-size:15px;
+  transition:all .25s ease;
+}
+.sidebar-item:hover{
+  background:#1f2937;
+  color:#5eead4;
+}
+.sidebar-item.active{
+  background:rgba(20,184,166,.12);
+  color:#5eead4;
+  font-weight:600;
+  position:relative;
+}
+.sidebar-item.active::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:4px;
+  height:60%;
+  background:#2dd4bf;
+  border-radius:4px;
+}
+.sidebar-item.logout{
+  color:#f87171;
+}
+.sidebar-item.logout:hover{
+  background:rgba(248,113,113,.12);
+}
+</style>
+</head>
+
+<body class="bg-gray-950 text-white min-h-screen overflow-hidden">
+
+<!-- MOBILE OVERLAY -->
+<div id="overlay" onclick="closeSidebar()"
+  class="fixed inset-0 bg-black/60 hidden z-40 lg:hidden"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar"
+  class="fixed inset-y-0 left-0 w-64 bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950
+         border-r border-gray-800 p-6 z-50
+         transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+
+  <div class="mb-10">
+    <h2 class="text-2xl font-extrabold text-teal-400">Placement Prep</h2>
+    <p class="text-xs text-gray-400 mt-1">Career Preparation</p>
+  </div>
+
+  <nav class="space-y-2">
+    <a href="dashboard.php" class="sidebar-item">🏠 Dashboard</a>
+    <a href="crt.html" class="sidebar-item">🧠 CRT Practice</a>
+    <a href="technical.html" class="sidebar-item">💻 Technical</a>
+    <a href="interview.html" class="sidebar-item active">🎤 Interview</a>
+    <a href="interview_history.php" class="sidebar-item">📄 History</a>
+  </nav>
+
+  <div class="my-6 border-t border-gray-800"></div>
+
+  <a href="logout.php" class="sidebar-item logout">🚪 Logout</a>
+</aside>
+
+<!-- TOP BAR (MOBILE) -->
+<header class="lg:hidden flex justify-between items-center p-4 border-b border-gray-800">
+  <button onclick="openSidebar()">☰</button>
+  <span class="text-teal-400 font-semibold">AI Interview</span>
+</header>
+
+<!-- MAIN -->
+<main class="lg:ml-64 h-[calc(100vh-56px)] flex items-center justify-center p-4">
+
+<div class="w-full max-w-2xl space-y-6">
+
+<!-- SETUP -->
+<section id="setup" class="bg-gray-900 p-6 rounded-2xl shadow-xl">
+  <h2 class="text-xl font-bold text-teal-400 mb-4">Interview Setup</h2>
+
+  <select id="type" class="w-full bg-gray-800 p-3 rounded mb-3">
+    <option value="">Select Interview Type</option>
+    <option value="hr">HR</option>
+    <option value="technical">Technical</option>
+    <option value="managerial">Managerial</option>
+  </select>
+
+  <input id="count" type="number" min="1"
+    placeholder="Number of Questions"
+    class="w-full bg-gray-800 p-3 rounded mb-3">
+
+  <input id="time" type="number" min="1"
+    placeholder="Time per Question (minutes)"
+    class="w-full bg-gray-800 p-3 rounded mb-4">
+
+  <button onclick="startInterview()"
+    class="w-full bg-teal-500 hover:bg-teal-400 text-gray-900 py-3 rounded-xl font-bold">
+    Start Interview
+  </button>
+</section>
+
+<!-- INTERVIEW -->
+<section id="interview" class="hidden bg-gray-900 p-6 rounded-2xl shadow-xl text-center">
+  <h2 class="text-teal-400 font-bold mb-2">
+    Question <span id="qNo"></span>
+  </h2>
+
+  <p id="question" class="mb-4 text-lg"></p>
+
+  <p class="text-sm text-gray-400 mb-3">
+    ⏱ <span id="timer">00:00</span>
+  </p>
+
+  <button id="speakBtn"
+    class="bg-cyan-500 hover:bg-cyan-400 text-gray-900 px-6 py-2 rounded-lg font-semibold">
+    🎙 Speak
+  </button>
+
+  <p id="transcript" class="mt-4 italic text-gray-300"></p>
+  <p id="feedback" class="text-yellow-400 mt-2"></p>
+
+  <button id="nextBtn" onclick="nextQuestion()"
+    class="hidden mt-6 bg-yellow-500 hover:bg-yellow-400 text-gray-900 px-6 py-2 rounded-lg font-bold">
+    Next →
+  </button>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="hidden bg-gray-900 p-6 rounded-2xl shadow-xl text-center">
+  <h2 class="text-2xl text-teal-400 font-bold">Interview Summary</h2>
+  <p class="mt-2 text-lg">
+    Score: <span id="finalScore" class="text-yellow-400 font-bold"></span>%
+  </p>
+
+  <button onclick="saveInterview()"
+    class="mt-6 bg-teal-500 hover:bg-teal-400 text-gray-900 py-3 rounded-xl w-full font-bold">
+    Save Result
+  </button>
+</section>
+
+</div>
+</main>
+
+<script>
+let questions=[], index=0, score=0, timeLimit=60, timer, recognition;
+
+/* SIDEBAR */
+function openSidebar(){
+  sidebar.classList.remove("-translate-x-full");
+  overlay.classList.remove("hidden");
+}
+function closeSidebar(){
+  sidebar.classList.add("-translate-x-full");
+  overlay.classList.add("hidden");
+}
+
+/* START */
+async function startInterview(){
+  const type=document.getElementById("type").value;
+  const count=document.getElementById("count").value;
+  const minutes=document.getElementById("time").value;
+
+  if(!type||!count||!minutes){
+    alert("Fill all fields");
+    return;
+  }
+
+  timeLimit = minutes * 60;
+
+  const res = await fetch(`fetch_interview_questions.php?type=${type}&limit=${count}`);
+  questions = await res.json();
+
+  setup.classList.add("hidden");
+  interview.classList.remove("hidden");
+  index=0; score=0;
+  loadQuestion();
+}
+
+/* QUESTION */
+function loadQuestion(){
+  if(index>=questions.length){ finish(); return; }
+
+  qNo.textContent = `${index+1}/${questions.length}`;
+  question.textContent = questions[index].question;
+  transcript.textContent = "";
+  feedback.textContent = "";
+  nextBtn.classList.add("hidden");
+
+  startTimer();
+}
+
+/* TIMER */
+function startTimer(){
+  clearInterval(timer);
+  let t=timeLimit;
+  updateTimer(t);
+
+  timer=setInterval(()=>{
+    t--;
+    updateTimer(t);
+    if(t<=0){
+      clearInterval(timer);
+      nextBtn.classList.remove("hidden");
+    }
+  },1000);
+}
+function updateTimer(sec){
+  const m=String(Math.floor(sec/60)).padStart(2,'0');
+  const s=String(sec%60).padStart(2,'0');
+  timer.innerText=`${m}:${s}`;
+}
+
+/* FLOW */
+function nextQuestion(){ index++; loadQuestion(); }
+function finish(){
+  interview.classList.add("hidden");
+  summary.classList.remove("hidden");
+  finalScore.textContent = Math.round(score/questions.length);
+}
+
+/* SAVE */
+function saveInterview(){
+  fetch("save_interview.php",{
+    method:"POST",
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      score:Math.round(score/questions.length)
+    })
+  }).then(()=>location.href="interview_history.php");
+}
+</script>
+
+</body>
+</html>

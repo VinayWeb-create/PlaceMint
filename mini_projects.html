@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mini Projects | Placement Prep</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  .project-card{
+    transition: all .25s ease;
+    border:1px solid #374151;
+  }
+  .project-card:hover{
+    transform: translateY(-4px);
+    border-color:#22d3ee;
+    box-shadow: 0 12px 30px rgba(0,255,255,.25);
+  }
+</style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="w-64 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 
+              border-r border-gray-700 min-h-screen hidden md:flex flex-col px-6 py-8">
+
+  <div class="mb-10">
+    <h2 class="text-2xl font-extrabold text-teal-400">Placement Prep</h2>
+    <p class="text-xs text-gray-400">Technical Zone</p>
+  </div>
+
+  <nav class="flex-1 space-y-2">
+    <a href="dashboard.php" class="nav">🏠 Dashboard</a>
+    <a href="crt.html" class="nav">🧠 CRT Practice</a>
+    <a href="technical.html" class="nav bg-teal-500/10 text-teal-300 font-semibold">💻 Technical Zone</a>
+    <a href="interview.html" class="nav">🎤 Interview Prep</a>
+  </nav>
+
+  <a href="logout.php" class="text-red-400 mt-6">🚪 Logout</a>
+</aside>
+
+<style>
+  .nav{
+    display:flex;
+    gap:.6rem;
+    padding:.7rem 1rem;
+    border-radius:.6rem;
+    color:#d1d5db;
+    transition:.2s;
+  }
+  .nav:hover{ background:#374151; color:#5eead4 }
+</style>
+
+<!-- MAIN -->
+<main class="flex-1 p-4 md:p-8 pb-20 space-y-10">
+
+<!-- BACK BUTTON -->
+<div>
+  <a href="technical.html"
+     class="text-sm text-gray-300 hover:text-teal-400 transition">
+    ← Back to Technical Zone
+  </a>
+</div>
+
+<!-- HEADER -->
+<section class="bg-gradient-to-r from-pink-500 to-purple-600 p-6 rounded-xl">
+  <h1 class="text-3xl font-bold">⚒️ Mini Projects</h1>
+  <p class="text-black/80 text-lg mt-1">
+    Practice projects to strengthen fundamentals & impress recruiters
+  </p>
+</section>
+
+<!-- EASY -->
+<section>
+  <h2 class="text-2xl font-semibold text-cyan-400 mb-4">🟢 Easy Projects</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="project-card bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold">Simple Calculator</h3>
+      <p class="text-gray-400 mt-2">HTML, CSS, JavaScript basics</p>
+      <a href="https://github.com/yourusername/simple-calculator" target="_blank"
+         class="inline-block mt-4 bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-lg">
+        View Code
+      </a>
+    </div>
+
+    <div class="project-card bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold">To-Do List</h3>
+      <p class="text-gray-400 mt-2">DOM manipulation & events</p>
+      <a href="https://github.com/yourusername/todo-list" target="_blank"
+         class="inline-block mt-4 bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-lg">
+        View Code
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MEDIUM -->
+<section>
+  <h2 class="text-2xl font-semibold text-yellow-400 mb-4">🟡 Medium Projects</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="project-card bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold">Snake Game</h3>
+      <p class="text-gray-400 mt-2">Canvas, logic & score handling</p>
+      <a href="https://github.com/yourusername/snake-game" target="_blank"
+         class="inline-block mt-4 bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg">
+        View Code
+      </a>
+    </div>
+
+    <div class="project-card bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold">Quiz App</h3>
+      <p class="text-gray-400 mt-2">MCQs, JSON data, timers</p>
+      <a href="https://github.com/yourusername/quiz-app" target="_blank"
+         class="inline-block mt-4 bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg">
+        View Code
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HARD -->
+<section>
+  <h2 class="text-2xl font-semibold text-pink-400 mb-4">🔴 Hard Projects</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="project-card bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold">AI Chatbot</h3>
+      <p class="text-gray-400 mt-2">Node.js + NLP integration</p>
+      <a href="https://github.com/yourusername/chatbot" target="_blank"
+         class="inline-block mt-4 bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg">
+        View Code
+      </a>
+    </div>
+
+    <div class="project-card bg-gray-800 p-6 rounded-xl">
+      <h3 class="text-xl font-semibold">E-commerce App</h3>
+      <p class="text-gray-400 mt-2">Full-stack MERN / PHP-MySQL</p>
+      <a href="https://github.com/yourusername/ecommerce-app" target="_blank"
+         class="inline-block mt-4 bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg">
+        View Code
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center text-sm text-gray-500 mt-12">
+  Build → Learn → Ship → Repeat 🚀
+</footer>
+
+</main>
+
+</body>
+</html>

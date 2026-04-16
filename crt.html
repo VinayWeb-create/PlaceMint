@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRT Practice | Placement Prep</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* ========== SIDEBAR ========== */
+.nav{
+  display:flex;
+  gap:.75rem;
+  padding:.75rem 1rem;
+  border-radius:.75rem;
+  color:#d1d5db;
+}
+.nav:hover{ background:#374151; color:#5eead4 }
+
+/* ========== OPTIONS ========== */
+.option-card{
+  border:1px solid #374151;
+  padding:14px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.option-card:hover{
+  background:#1f2937;
+  border-color:#22d3ee;
+}
+input[type="radio"]:checked + span{
+  color:#22d3ee;
+  font-weight:600;
+}
+
+/* ========== MODALS ========== */
+.modal-box{
+  animation: pop .2s ease-out;
+}
+@keyframes pop{
+  from{transform:scale(.95);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body class="bg-gray-950 text-white overflow-x-hidden">
+
+<!-- ================= MOBILE OVERLAY ================= -->
+<div id="mobileOverlay"
+  onclick="closeMobileSidebar()"
+  class="fixed inset-0 bg-black/60 hidden z-40 lg:hidden"></div>
+
+<!-- ================= SIDEBAR ================= -->
+<aside id="sidebar"
+  class="fixed inset-y-0 left-0 w-64 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900
+         border-r border-gray-700 px-6 py-8 z-50
+         transform -translate-x-full transition-transform duration-300
+         lg:translate-x-0 lg:flex flex-col">
+
+  <h2 class="text-2xl font-extrabold text-teal-400 mb-10">Placement Prep</h2>
+
+  <nav class="space-y-2 flex-1">
+    <a href="dashboard.php" class="nav">🏠 Dashboard</a>
+    <a href="crt.html" class="nav bg-teal-500/10 text-teal-300 font-semibold">🧠 CRT Practice</a>
+    <a href="technical.html" class="nav">💻 Technical</a>
+    <a href="interview.html" class="nav">🎤 Interview</a>
+    <a href="crt_history.php" class="nav">📄 CRT History</a>
+  </nav>
+
+  <a href="logout.php" class="text-red-400">🚪 Logout</a>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<div class="lg:ml-64 min-h-screen p-6">
+
+<!-- MOBILE TOP BAR -->
+<div class="lg:hidden flex items-center justify-between mb-6">
+  <button onclick="openMobileSidebar()" class="bg-gray-800 px-3 py-2 rounded-lg">☰</button>
+  <h1 class="text-teal-400 font-semibold">CRT Practice</h1>
+</div>
+
+<!-- ================= HOME ================= -->
+<div id="homeSection" class="max-w-4xl mx-auto space-y-10">
+
+<section class="bg-gradient-to-r from-teal-500 to-cyan-500 p-8 rounded-xl text-gray-900 text-center">
+  <h1 class="text-3xl font-bold">🧠 CRT Practice</h1>
+  <p class="text-black/80 mt-2">Real exam-style aptitude preparation</p>
+</section>
+
+<div class="grid sm:grid-cols-3 gap-6">
+  <button onclick="openSetup()" class="bg-gray-800 p-6 rounded-xl hover:scale-[1.02]">
+    <h3 class="text-xl font-bold text-teal-400">▶ Start Test</h3>
+    <p class="text-gray-400 text-sm">Timed practice</p>
+  </button>
+
+  <button onclick="openCreateQuiz()" class="bg-gray-800 p-6 rounded-xl hover:scale-[1.02]">
+    <h3 class="text-xl font-bold text-purple-400">➕ Create Question</h3>
+    <p class="text-gray-400 text-sm">Add MCQs</p>
+  </button>
+
+  <a href="crt_history.php" class="bg-gray-800 p-6 rounded-xl text-center hover:scale-[1.02]">
+    <h3 class="text-xl font-bold text-yellow-400">📄 History</h3>
+    <p class="text-gray-400 text-sm">Past tests</p>
+  </a>
+</div>
+
+</div>
+</div>
+
+<!-- ================= TEST MODE ================= -->
+<section id="testBox"
+  class="hidden fixed inset-0 bg-gray-950 z-50 flex items-center justify-center p-4">
+
+<div class="bg-gray-900 w-full max-w-3xl rounded-xl p-6 space-y-6">
+
+<div class="flex justify-between">
+  <h3 class="font-semibold">📝 CRT Test</h3>
+  <span class="text-red-400 font-bold">⏱ <span id="timer">0</span>s</span>
+</div>
+
+<div id="questionBox" class="text-lg font-semibold"></div>
+
+<form id="mcqForm" class="space-y-4">
+  <div id="options" class="space-y-3"></div>
+  <button id="submitBtn" type="submit"
+    class="w-full bg-teal-600 py-3 rounded-xl font-semibold">
+    Next Question
+  </button>
+</form>
+
+</div>
+</section>
+
+<!-- ================= SETUP MODAL ================= -->
+<div id="setupModal"
+  class="fixed inset-0 bg-black/70 hidden flex items-center justify-center z-50">
+
+  <div class="bg-gray-900 modal-box w-full max-w-sm p-6 rounded-xl space-y-5">
+
+    <h2 class="font-bold text-teal-400 text-lg">
+      ⚙ Test Setup
+    </h2>
+
+    <!-- TOPIC -->
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">
+        Select Topic
+      </label>
+      <select id="topicSelect"
+        class="w-full bg-gray-800 p-3 rounded">
+        <option value="">Choose a topic</option>
+      </select>
+    </div>
+
+    <!-- NUMBER OF QUESTIONS -->
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">
+        Number of Questions
+      </label>
+      <input id="questionCount"
+        type="number"
+        min="1"
+        class="w-full bg-gray-800 p-3 rounded"
+        placeholder="Eg: 10">
+
+      <p class="text-xs text-gray-500 mt-1">
+        How many questions do you want in this test?
+      </p>
+    </div>
+
+    <!-- TIME LIMIT -->
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">
+        Time Limit (Minutes)
+      </label>
+      <input id="timeLimit"
+        type="number"
+        min="1"
+        class="w-full bg-gray-800 p-3 rounded"
+        placeholder="Eg: 15">
+
+      <p class="text-xs text-gray-500 mt-1">
+        Total time for the test (in minutes)
+      </p>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="flex justify-end gap-3 pt-2">
+      <button onclick="closeSetup()"
+        class="bg-gray-700 px-4 py-2 rounded">
+        Cancel
+      </button>
+      <button onclick="startTest()"
+        class="bg-teal-600 px-4 py-2 rounded font-semibold">
+        Start Test
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ================= CREATE QUESTION MODAL ================= -->
+<div id="createQuizModal"
+  class="fixed inset-0 bg-black/70 hidden flex items-center justify-center z-50">
+
+<div class="bg-gray-900 modal-box w-full max-w-lg p-6 rounded-xl space-y-4">
+<h2 class="text-xl font-bold text-purple-400">➕ Create Question</h2>
+
+<select id="cq_topic" class="w-full bg-gray-800 p-3 rounded">
+  <option value="">Select Topic</option>
+</select>
+
+<textarea id="cq_question" class="w-full bg-gray-800 p-3 rounded" placeholder="Question"></textarea>
+
+<input id="cq_a" class="w-full bg-gray-800 p-2 rounded" placeholder="Option A">
+<input id="cq_b" class="w-full bg-gray-800 p-2 rounded" placeholder="Option B">
+<input id="cq_c" class="w-full bg-gray-800 p-2 rounded" placeholder="Option C">
+<input id="cq_d" class="w-full bg-gray-800 p-2 rounded" placeholder="Option D">
+
+<select id="cq_correct" class="w-full bg-gray-800 p-3 rounded">
+  <option value="">Correct Option</option>
+  <option>A</option><option>B</option><option>C</option><option>D</option>
+</select>
+
+<div class="flex justify-end gap-3">
+  <button onclick="closeCreateQuiz()" class="bg-gray-700 px-4 py-2 rounded">Cancel</button>
+  <button onclick="saveUserQuiz()" class="bg-purple-600 px-4 py-2 rounded font-semibold">Save</button>
+</div>
+</div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* ================= DOM ================= */
+const setupModal   = document.getElementById("setupModal");
+const createQuizModal = document.getElementById("createQuizModal");
+const homeSection  = document.getElementById("homeSection");
+const testBox      = document.getElementById("testBox");
+
+const topicSelect   = document.getElementById("topicSelect");
+const questionCount = document.getElementById("questionCount");
+const timeLimit     = document.getElementById("timeLimit");
+
+const mcqForm     = document.getElementById("mcqForm");
+const optionsBox  = document.getElementById("options");
+const questionBox = document.getElementById("questionBox");
+const timerSpan   = document.getElementById("timer");
+const submitBtn   = document.getElementById("submitBtn");
+
+/* ================= STATE ================= */
+let questions = [];
+let currentIndex = 0;
+let score = 0;                 // ✅ ADDED
+let timeLeft = 0;
+let initialTime = 0;           // ✅ ADDED
+let timer = null;
+let testFinished = false;
+    
+/* ================= TIME FORMAT FUNCTION (ADD HERE) ================= */
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+/* ================= MODALS ================= */
+function openSetup(){ setupModal.classList.remove("hidden"); }
+function closeSetup(){ setupModal.classList.add("hidden"); }
+function openCreateQuiz(){ createQuizModal.classList.remove("hidden"); }
+function closeCreateQuiz(){ createQuizModal.classList.add("hidden"); }
+
+/* ================= START TEST ================= */
+async function startTest() {
+  const topic = topicSelect.value;
+  const requested = Number(questionCount.value);
+  const minutes = Number(timeLimit.value);
+
+  if (!topic || requested <= 0 || minutes <= 0) {
+    alert("Please select topic, number of questions, and time");
+    return;
+  }
+
+  let responseText = "";
+
+  try {
+    const res = await fetch("fetch_question.php?topic_id=" + topic);
+    responseText = await res.text(); // read raw
+  } catch (err) {
+    alert("❌ Network error while loading questions");
+    return;
+  }
+
+  console.log("Raw response:", responseText);
+
+  let json;
+  try {
+    json = JSON.parse(responseText);
+  } catch (e) {
+    alert("❌ Server returned invalid JSON");
+    return;
+  }
+
+  // 🔥 IMPORTANT FIX
+  if (!json.success || !Array.isArray(json.data)) {
+    alert("❌ No questions available for this topic");
+    return;
+  }
+
+  const allQuestions = json.data;
+
+  if (allQuestions.length === 0) {
+    alert("❌ No questions available for this topic");
+    return;
+  }
+
+  // ✅ shuffle + slice
+  questions = allQuestions
+    .sort(() => Math.random() - 0.5)
+    .slice(0, Math.min(requested, allQuestions.length));
+
+  // ✅ reset state
+  currentIndex = 0;
+  score = 0;
+  initialTime = minutes * 60;
+  timeLeft = initialTime;
+  testFinished = false;
+
+  // ✅ UI switch
+  setupModal.classList.add("hidden");
+  homeSection.classList.add("hidden");
+  testBox.classList.remove("hidden");
+
+  startTimer();
+  renderQuestion(); // FIRST question only
+}
+
+
+
+function startTimer(){
+  timerSpan.textContent = formatTime(timeLeft);
+
+  timer = setInterval(() => {
+    timeLeft--;
+    timerSpan.textContent = formatTime(timeLeft);
+
+    // optional: red warning in last 1 min
+    if (timeLeft <= 60) {
+      timerSpan.classList.add("text-red-500");
+    }
+
+    if (timeLeft <= 0) {
+      finishTest(true);
+    }
+  }, 1000);
+}
+
+
+/* ================= RENDER QUESTION ================= */
+function renderQuestion(){
+  const q = questions[currentIndex];
+
+  questionBox.textContent =
+    `Question ${currentIndex + 1} of ${questions.length}: ${q.question}`;
+
+  optionsBox.innerHTML = ["A","B","C","D"].map(opt => `
+    <label class="option-card flex gap-3">
+      <input type="radio" name="ans" value="${opt}">
+      <span>${q["option_" + opt.toLowerCase()]}</span>
+    </label>
+  `).join("");
+
+  submitBtn.textContent =
+    currentIndex < questions.length - 1
+      ? "Next Question"
+      : "Submit Test";
+}
+
+/* ================= NEXT / SUBMIT ================= */
+mcqForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const selected = document.querySelector("input[name='ans']:checked");
+  if (!selected) {
+    alert("Please select an option");
+    return;
+  }
+
+  const currentQ = questions[currentIndex];
+
+  // ✅ SCORE CALCULATION
+  if (selected.value === currentQ.correct_option) {
+    score++;
+  }
+
+  currentIndex++;
+
+  if (currentIndex < questions.length) {
+    renderQuestion();
+  } else {
+    finishTest(false);
+  }
+});
+
+async function finishTest(byTimer){
+  if (testFinished) return;
+  testFinished = true;
+
+  clearInterval(timer);
+
+  const payload = {
+    topic_id: Number(topicSelect.value),
+    total_questions: questions.length,
+    correct_answers: score,
+    accuracy_percent: Number(
+      ((score / questions.length) * 100).toFixed(2)
+    ),
+    total_time_seconds: initialTime - timeLeft
+  };
+
+  const res = await fetch("save_quiz_score.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const result = await res.json();
+
+  if (!result.success) {
+    alert("❌ Score not saved: " + result.error);
+    return;
+  }
+
+  alert(byTimer ? "⏱ Time over!" : "✅ Test completed");
+  window.location.href = "crt_history.php";
+}
+
+
+
+/* ================= LOAD TOPICS ================= */
+fetch("get_topics.php")
+  .then(r => r.json())
+  .then(topics => {
+    topics.forEach(t => {
+      topicSelect.innerHTML += `<option value="${t.id}">${t.name}</option>`;
+      cq_topic.innerHTML    += `<option value="${t.id}">${t.name}</option>`;
+    });
+  });
+
+/* ================= SAVE USER QUESTION ================= */
+async function saveUserQuiz(){
+  const data = {
+    topic_id: cq_topic.value,
+    question: cq_question.value,
+    option_a: cq_a.value,
+    option_b: cq_b.value,
+    option_c: cq_c.value,
+    option_d: cq_d.value,
+    correct_option: cq_correct.value
+  };
+
+  if (Object.values(data).some(v => !v)) {
+    alert("Fill all fields");
+    return;
+  }
+
+  await fetch("save_user_question.php", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  });
+
+  closeCreateQuiz();
+  alert("Question saved successfully");
+}
+
+/* ================= MOBILE SIDEBAR ================= */
+function openMobileSidebar(){
+  sidebar.classList.remove("-translate-x-full");
+  mobileOverlay.classList.remove("hidden");
+}
+function closeMobileSidebar(){
+  sidebar.classList.add("-translate-x-full");
+  mobileOverlay.classList.add("hidden");
+}
+</script>
+
+
+</body>
+</html>
